@@ -335,6 +335,10 @@ function finish() {
   const shareButton = add("button", "Share Race");
   shareButton.id = "share";
   shareButton.onclick = share;
+  const follow = add("a", "Follow @iowitz on X");
+  follow.href = "https://x.com/iowitz";
+  follow.target = "_blank";
+  follow.rel = "noopener noreferrer";
 }
 function item() {
   if (mode === "race" && startIn <= 0) useItem(r);

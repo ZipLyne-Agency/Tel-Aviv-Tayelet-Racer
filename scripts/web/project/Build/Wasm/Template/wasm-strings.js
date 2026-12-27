@@ -20,6 +20,18 @@ const credit = document.createElement("a"); credit.id = "credit"; credit.href = 
 credit.innerHTML = 'Built by <img src="shell/ziplyne.webp" width="480" height="109" alt="ZipLyne">';
 for (const e of ["pointerdown", "pointerup", "mousedown", "mouseup"]) credit.addEventListener(e, (x) => { x.stopPropagation(); if (e === "mousedown") x.preventDefault(); });
 document.body.append(credit);
+// Keep the browser game's controls clear once driving begins.
+const follow = document.createElement("a");
+follow.href = "https://x.com/iowitz";
+follow.textContent = "Follow @iowitz on X";
+follow.target = "_blank";
+follow.rel = "noopener noreferrer";
+follow.style.cssText = "position:fixed;z-index:6;right:clamp(12px,3.75vw,72px);bottom:62px;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:24px;background:#082a36;color:#ffc93c;font:760 15px Rubik,system-ui,sans-serif;text-underline-offset:4px";
+for (const event of ["pointerdown","pointerup","mousedown","mouseup","click"]) follow.addEventListener(event, e => e.stopPropagation());
+const syncFollow = () => { follow.style.display = cover() === "lifted" ? "none" : "flex"; };
+new MutationObserver(syncFollow).observe(document.body, { attributes: true, attributeFilter: ["data-cover"] });
+syncFollow();
+document.body.append(follow);
 
 // Retry keeps the exact URL. Sharing uses the short invitation, without diagnostic flags.
 function shareRace() {

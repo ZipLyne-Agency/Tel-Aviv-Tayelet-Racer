@@ -398,6 +398,13 @@ progress::-webkit-progress-value {
 #sheet::-webkit-scrollbar {
   display: none;
 }
+#sheet a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: var(--sun);
+  text-underline-offset: 4px;
+}
 #sheet button,
 #secondary {
   background: #20475b;
